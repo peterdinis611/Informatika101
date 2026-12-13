@@ -35,7 +35,7 @@ const STAGES = [
     id: "decode" as const,
     label: "DECODE",
     x: 0,
-    color: "#f472b6",
+    color: "#ff5c45",
     title: "DECODE — dekódovanie",
     summary:
       "Riadiaca jednotka preloží kód inštrukcie na konkrétne signály: čo sa má spočítať a odkiaľ brať dáta.",

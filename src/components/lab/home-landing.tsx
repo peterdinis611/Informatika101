@@ -1,12 +1,11 @@
 "use client"
 
 import dynamic from "next/dynamic"
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
 import { ArrowRight, ArrowUpRight, MousePointer2 } from "lucide-react"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { LanguageSwitcher } from "@/components/language-switcher"
-import { ConfettiOnView } from "@/components/lab/confetti"
 import { useSceneLoadingLock } from "@/components/lab/scene-loading"
 import { getLessons } from "@/data/lessons"
 import type { Locale } from "@/i18n/config"
@@ -20,7 +19,7 @@ const HomeSceneCanvas = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="absolute inset-0 bg-[var(--land-hero)]" aria-hidden />
+      <div className="absolute inset-0 bg-[#0a0c0e]" aria-hidden />
     ),
   }
 )
@@ -38,11 +37,9 @@ export function HomeLanding({
   const [hydrated, setHydrated] = useState(false)
   const [hero3d, setHero3d] = useState(false)
   const [sceneReady, setSceneReady] = useState(false)
+  const [partHint, setPartHint] = useState<string | null>(null)
   const [activeLesson, setActiveLesson] = useState(0)
-  const heroRef = useRef<HTMLElement>(null)
-  const spotlight = useRef<HTMLDivElement>(null)
 
-  // Hold fullscreen spinner until Canvas3D paints (covers idle delay + WebGL init).
   useSceneLoadingLock(!sceneReady, dict.landing.loadingScene)
 
   useEffect(() => setHydrated(true), [])
@@ -66,22 +63,6 @@ export function HomeLanding({
     }
   }, [])
 
-  // Soft spotlight that follows the pointer in the hero
-  useEffect(() => {
-    const hero = heroRef.current
-    const spot = spotlight.current
-    if (!hero || !spot) return
-
-    const onMove = (e: PointerEvent) => {
-      const r = hero.getBoundingClientRect()
-      const x = ((e.clientX - r.left) / r.width) * 100
-      const y = ((e.clientY - r.top) / r.height) * 100
-      spot.style.background = `radial-gradient(420px circle at ${x}% ${y}%, rgba(45,212,191,0.18), transparent 55%)`
-    }
-    hero.addEventListener("pointermove", onMove, { passive: true })
-    return () => hero.removeEventListener("pointermove", onMove)
-  }, [])
-
   const next = lessons.find((l) => !completed.includes(l.id)) ?? lessons[0]
   const startHref = lessonPath(hydrated ? next : firstLessonId, locale)
   const doneCount = hydrated ? completed.length : 0
@@ -93,93 +74,83 @@ export function HomeLanding({
   const steps = dict.landing.steps
 
   return (
-    <div className="landing min-h-dvh">
-      <ConfettiOnView />
-
-      <section
-        ref={heroRef}
-        className="relative isolate min-h-dvh overflow-hidden bg-[var(--land-hero)]"
-      >
+    <div className="landing landing-studio min-h-dvh">
+      {/* ── Hero: Three.js full-bleed + studio brand ── */}
+      <section className="relative isolate min-h-dvh overflow-hidden bg-[#0a0c0e]">
         <div className="absolute inset-0 z-0">
           {hero3d ? (
             <HomeSceneCanvas
-              cameraPosition={[5.8, 4.2, 5.6]}
+              background="#0a0c0e"
+              cameraPosition={[5.6, 3.9, 5.4]}
               exploded
               onReady={() => setSceneReady(true)}
+              onPartInfo={(text) => setPartHint(text)}
             />
           ) : (
-            <div className="absolute inset-0 bg-[var(--land-hero)]" aria-hidden />
+            <div className="absolute inset-0 bg-[#0a0c0e]" aria-hidden />
           )}
         </div>
 
-        <div
-          className="pointer-events-none absolute inset-0 z-10"
-          style={{ background: "var(--land-wash)" }}
-          aria-hidden
-        />
-        <div
-          ref={spotlight}
-          className="pointer-events-none absolute inset-0 z-10 mix-blend-screen transition-[background] duration-150"
-          aria-hidden
-        />
+        {/* Studio mood — magenta rim + soft vignette; 3D stays visible */}
+        <div className="landing-studio-veil-3d pointer-events-none absolute inset-0 z-10" aria-hidden />
+        <div className="landing-studio-glow pointer-events-none absolute inset-0 z-10" aria-hidden />
+        <div className="landing-studio-grain pointer-events-none absolute inset-0 z-10 opacity-[0.18]" aria-hidden />
 
-        <div className="relative z-20 flex min-h-dvh flex-col">
-          <header className="flex items-center justify-between gap-4 px-5 pt-5 md:px-8 md:pt-7">
-            <p className="font-heading text-[13px] font-bold uppercase tracking-[0.22em] text-[var(--land-ink)]/55">
+        {/* Chrome: pass clicks to R3F except interactive UI */}
+        <div className="pointer-events-none relative z-20 flex min-h-dvh flex-col">
+          <header className="pointer-events-auto flex items-center justify-between gap-4 px-5 pt-5 md:px-8 md:pt-7">
+            <p className="font-heading text-[12px] font-bold uppercase tracking-[0.28em] text-white/45">
               {dict.landing.brandMark}
             </p>
             <nav
               aria-label={dict.nav.home}
-              className="flex items-center gap-1 rounded-full px-1 py-1 text-[14px] font-semibold shadow-sm backdrop-blur-sm"
-              style={{ background: "var(--land-nav)" }}
+              className="flex items-center gap-0.5 rounded-full border border-white/10 bg-black/40 px-1 py-1 text-[13px] font-semibold text-white/80 shadow-[0_8px_32px_rgba(0,0,0,0.35)] backdrop-blur-md sm:gap-1"
             >
               <a
                 href="#ako"
-                className="rounded-full px-3 py-1.5 transition hover:bg-[var(--land-ink)]/8"
+                className="hidden rounded-full px-3 py-1.5 transition hover:bg-white/10 hover:text-white sm:inline"
               >
                 {dict.nav.how}
               </a>
               <a
                 href="#lessons"
-                className="rounded-full px-3 py-1.5 transition hover:bg-[var(--land-ink)]/8"
+                className="rounded-full px-3 py-1.5 transition hover:bg-white/10 hover:text-white"
               >
                 {dict.nav.lessons}
               </a>
-              <Link
-                href={startHref}
-                className="rounded-full px-3 py-1.5 transition hover:bg-[var(--land-ink)]/8"
-              >
-                {dict.nav.start}
-              </Link>
-              <LanguageSwitcher iconOnly />
+              <LanguageSwitcher compact />
               <ThemeToggle />
             </nav>
           </header>
 
-          <div className="mt-auto flex max-w-xl flex-col px-5 pb-8 pt-8 md:px-8 md:pb-12">
-            <p className="landing-reveal font-heading text-[clamp(2.2rem,6.2vw,4.5rem)] font-extrabold leading-[0.9] tracking-[-0.04em] text-[var(--land-ink)]">
-              {dict.landing.headline}{" "}
-              <span className="text-[var(--land-accent)]">101</span>
+          <div className="pointer-events-auto mt-auto flex max-w-xl flex-col px-5 pb-6 pt-10 md:px-8 md:pb-8">
+            <p className="landing-reveal font-mono text-[11px] font-bold uppercase tracking-[0.42em] text-[#ffb4a8]/85">
+              {dict.landing.studioLabel}
             </p>
 
-            <h1 className="landing-reveal landing-d1 mt-4 font-heading text-[clamp(1.15rem,2.4vw,1.55rem)] font-semibold leading-snug tracking-[-0.02em] text-[var(--land-ink)]">
-              {dict.landing.subhead}
+            <h1 className="landing-reveal landing-d1 mt-4 font-heading text-[clamp(2.6rem,7vw,5.2rem)] font-extrabold leading-[0.88] tracking-[-0.05em] text-white">
+              {dict.landing.headline}{" "}
+              <span className="text-[#2dd4bf]">101</span>
             </h1>
-            <p className="landing-reveal landing-d1 mt-2 max-w-[34ch] text-[15px] leading-relaxed text-[var(--land-muted)]">
+
+            <p className="landing-reveal landing-d1 mt-4 max-w-[30ch] text-[15px] leading-relaxed text-white/70 sm:text-[16px]">
+              {dict.landing.subhead}
+            </p>
+            <p className="landing-reveal landing-d1 mt-2 max-w-[34ch] text-[13px] leading-relaxed text-white/45">
               {t(dict.landing.lead, { count: lessons.length })}
             </p>
 
-            <div className="landing-reveal landing-d2 mt-5 flex flex-wrap items-center gap-3">
-              <Link href={startHref} className="landing-cta group">
+            <div className="landing-reveal landing-d2 mt-6 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <Link href={startHref} className="landing-cta landing-cta-studio group">
                 {startLabel}
                 <ArrowRight className="size-4 transition group-hover:translate-x-0.5" />
               </Link>
-              <p className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[var(--land-muted)]">
-                <MousePointer2 className="size-3.5" />
-                {dict.landing.clickHint}
+              <p className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-black/45 px-3 py-1.5 text-[12px] font-semibold text-white/65 backdrop-blur-sm">
+                <MousePointer2 className="size-3.5 text-[#2dd4bf]" />
+                {partHint ?? dict.landing.clickHint}
               </p>
               {doneCount > 0 && (
-                <p className="text-[13px] font-medium text-[var(--land-muted)]">
+                <p className="rounded-full border border-[#2dd4bf]/25 bg-[#2dd4bf]/10 px-3 py-1.5 font-mono text-[12px] font-bold text-[#2dd4bf]">
                   {t(dict.landing.doneCount, {
                     done: doneCount,
                     total: lessons.length,
@@ -188,18 +159,25 @@ export function HomeLanding({
               )}
             </div>
           </div>
+
+          <div className="pointer-events-auto flex justify-center pb-5 md:pb-7">
+            <a href="#ako" className="landing-scroll landing-scroll-studio">
+              <span>{dict.landing.scrollHint}</span>
+              <span className="landing-scroll-bar" aria-hidden />
+            </a>
+          </div>
         </div>
       </section>
 
       <section
         id="ako"
-        className="scroll-mt-4 border-t border-[var(--land-ink)]/10 bg-[var(--land-panel)] px-5 py-20 md:px-8"
+        className="scroll-mt-4 border-t border-white/8 bg-[var(--land-panel)] px-5 py-20 md:px-8"
       >
         <div className="mx-auto max-w-5xl">
           <p className="font-heading text-[12px] font-bold uppercase tracking-[0.2em] text-[var(--land-accent)]">
-            Postup
+            {dict.landing.howEyebrow}
           </p>
-          <h2 className="mt-2 max-w-[16ch] font-heading text-[clamp(1.75rem,4vw,2.75rem)] font-bold leading-[1.05] tracking-[-0.03em]">
+          <h2 className="mt-2 max-w-[16ch] font-heading text-[clamp(1.75rem,4vw,2.75rem)] font-bold leading-[1.05] tracking-[-0.03em] text-[var(--land-ink)]">
             {dict.landing.howLead}
           </h2>
 
@@ -209,7 +187,7 @@ export function HomeLanding({
                 <span className="font-mono text-[13px] font-semibold text-[var(--land-accent)]">
                   {step.n}
                 </span>
-                <h3 className="mt-2 font-heading text-[1.15rem] font-bold tracking-[-0.02em]">
+                <h3 className="mt-2 font-heading text-[1.15rem] font-bold tracking-[-0.02em] text-[var(--land-ink)]">
                   {step.title}
                 </h3>
                 <p className="mt-2 text-[14px] leading-relaxed text-[var(--land-muted)]">
@@ -221,18 +199,17 @@ export function HomeLanding({
         </div>
       </section>
 
-      {/* Interactive preview — no second WebGL */}
-      <section className="border-t border-white/10 bg-[var(--land-deep)] px-5 py-16 text-[var(--land-deep-ink)] md:px-8 md:py-20">
+      <section className="border-t border-white/8 bg-[var(--land-deep)] px-5 py-16 text-[var(--land-deep-ink)] md:px-8 md:py-20">
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
           <div>
             <p className="font-heading text-[12px] font-bold uppercase tracking-[0.2em] text-[var(--land-accent)]">
-              Náhľad
+              {dict.landing.previewEyebrow}
             </p>
             <h2 className="mt-2 font-heading text-[clamp(1.6rem,3.5vw,2.4rem)] font-bold leading-tight tracking-[-0.03em]">
-              Vyber lekciu. Hneď vieš, čo ťa čaká.
+              {dict.landing.previewTitle}
             </h2>
             <p className="mt-3 max-w-[36ch] text-[15px] leading-relaxed text-[var(--land-deep-muted)]">
-              Prejdi myšou po číslach — vpravo sa mení popis. Klik otvorí lab.
+              {dict.landing.previewLead}
             </p>
 
             <div className="mt-6 flex flex-wrap gap-1.5">
@@ -286,7 +263,7 @@ export function HomeLanding({
               href={lessonPath(featured, locale)}
               className="landing-cta landing-cta-invert mt-6 inline-flex"
             >
-              {dict.nav.lab}
+              {dict.landing.openLesson}
               <ArrowRight className="size-4" />
             </Link>
           </div>
@@ -295,13 +272,13 @@ export function HomeLanding({
 
       <section
         id="lessons"
-        className="scroll-mt-4 border-t border-white/10 bg-[var(--land-deep)] px-5 py-16 text-[var(--land-deep-ink)] md:px-8 md:py-20"
+        className="scroll-mt-4 border-t border-white/8 bg-[var(--land-deep)] px-5 py-16 text-[var(--land-deep-ink)] md:px-8 md:py-20"
       >
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <p className="font-heading text-[12px] font-bold uppercase tracking-[0.2em] text-[var(--land-accent)]">
-                Osnova
+                {dict.landing.syllabusEyebrow}
               </p>
               <h2 className="mt-2 font-heading text-[clamp(1.85rem,4vw,2.75rem)] font-bold leading-[0.95] tracking-[-0.03em]">
                 {t(dict.landing.lessonsLead, { count: lessons.length })}
@@ -343,7 +320,7 @@ export function HomeLanding({
                       </span>
                       {done ? (
                         <span className="rounded-full bg-[var(--land-accent)]/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[var(--land-accent)]">
-                          hotovo
+                          {dict.landing.doneBadge}
                         </span>
                       ) : (
                         <ArrowUpRight className="size-3.5 text-white/25 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--land-accent)]" />
@@ -365,22 +342,27 @@ export function HomeLanding({
         </div>
       </section>
 
-      <section className="border-t border-[var(--land-ink)]/10 bg-[var(--land-accent)] px-5 py-20 text-[#f0fffc] md:px-8">
-        <div className="mx-auto flex max-w-3xl flex-col gap-8 md:flex-row md:items-end md:justify-between">
+      <section className="relative overflow-hidden border-t border-white/8 bg-[#101418] px-5 py-20 text-[#eef3f1] md:px-8">
+        <div
+          className="pointer-events-none absolute inset-0 opacity-70"
+          style={{
+            background:
+              "radial-gradient(ellipse 70% 80% at 80% 20%, rgba(255, 92, 69, 0.32), transparent 55%), radial-gradient(ellipse 50% 60% at 10% 90%, rgba(45, 212, 191, 0.18), transparent 50%)",
+          }}
+          aria-hidden
+        />
+        <div className="relative mx-auto flex max-w-3xl flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div>
             <h2 className="font-heading text-[clamp(2rem,5vw,3.25rem)] font-bold leading-[0.95] tracking-[-0.03em]">
               {dict.landing.ctaTitle}
               <br />
               {dict.landing.ctaTitleLine2}
             </h2>
-            <p className="mt-4 max-w-[36ch] text-[15px] leading-relaxed text-[#f0fffc]/85">
+            <p className="mt-4 max-w-[36ch] text-[15px] leading-relaxed text-white/70">
               {t(dict.landing.ctaBody, { task: lessons[0].task })}
             </p>
           </div>
-          <Link
-            href={startHref}
-            className="landing-cta landing-cta-invert shrink-0"
-          >
+          <Link href={startHref} className="landing-cta landing-cta-studio shrink-0">
             {startLabel}
             <ArrowRight className="size-4" />
           </Link>
@@ -389,12 +371,12 @@ export function HomeLanding({
 
       <footer
         id="koniec"
-        className="flex flex-wrap items-center justify-between gap-4 bg-[var(--land-deep)] px-5 py-8 text-[13px] text-[var(--land-deep-muted)] md:px-8"
+        className="flex flex-wrap items-center justify-between gap-4 bg-[#0a0c0e] px-5 py-8 text-[13px] text-white/40 md:px-8"
       >
         <p>{t(dict.landing.footer, { count: lessons.length })}</p>
         <Link
           href={startHref}
-          className="font-semibold text-[var(--land-accent)] hover:underline"
+          className="font-semibold text-[#2dd4bf] hover:underline"
         >
           {startLabel}
         </Link>

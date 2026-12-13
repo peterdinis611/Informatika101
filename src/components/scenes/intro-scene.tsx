@@ -35,7 +35,7 @@ const PARTS = [
     id: "ulozenie",
     label: "SSD + RAM",
     position: [1.35, 0.05, 0.35] as [number, number, number],
-    color: "#7c3aed",
+    color: "#ea580c",
     metric: "512 GB",
     text: "Uloženie: RAM (dočasne) alebo SSD disk (natrvalo).",
   },
@@ -71,7 +71,7 @@ const CABLES = [
     toId: "vystup",
     from: [1.95, 0.22, 0.25] as [number, number, number],
     to: [2.45, 0.55, -0.1] as [number, number, number],
-    color: "#7c3aed",
+    color: "#ea580c",
     flowColor: "#38bdf8",
   },
 ]

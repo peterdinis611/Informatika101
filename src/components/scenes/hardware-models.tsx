@@ -5,7 +5,7 @@ import { useTheme } from "next-themes"
 import { ToonBox } from "@/components/scenes/toon"
 import * as THREE from "three"
 
-export function useLabFloorColor(light = "#e8d5b5", dark = "#5a4530") {
+export function useLabFloorColor(light = "#d9e2dc", dark = "#1a2024") {
   const { resolvedTheme } = useTheme()
   return resolvedTheme === "dark" ? dark : light
 }
@@ -29,7 +29,7 @@ export function InkCyl({
     <group position={position} rotation={rotation}>
       <mesh>
         <cylinderGeometry args={[r * 1.12, rBottom * 1.12, h * 1.04, segs]} />
-        <meshBasicMaterial color="#0b1f3a" side={THREE.BackSide} />
+        <meshBasicMaterial color="#0f1a16" side={THREE.BackSide} />
       </mesh>
       <mesh>
         <cylinderGeometry args={[r, rBottom, h, segs]} />
@@ -90,7 +90,7 @@ export function KeyboardAndMouse({
       )}
       <ToonBox args={[0.22, 0.06, 0.1]} position={[-0.72, 0.16, 0.2]} color="#cbd5e1" radius={0.018} />
       <ToonBox args={[0.85, 0.06, 0.1]} position={[0.02, 0.16, 0.2]} color="#f8fafc" radius={0.02} />
-      <ToonBox args={[0.28, 0.06, 0.1]} position={[0.72, 0.16, 0.2]} color="#e23d2a" radius={0.018} />
+      <ToonBox args={[0.28, 0.06, 0.1]} position={[0.72, 0.16, 0.2]} color="#ff5c45" radius={0.018} />
       <ToonBox
         args={[0.08, 0.04, 0.55]}
         position={[-0.98, 0.08, -0.35]}

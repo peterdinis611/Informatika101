@@ -17,7 +17,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       <Button
         variant="ghost"
         size="icon"
-        aria-label="Téma"
+        aria-label="Theme"
         className={cn("size-8", className)}
         disabled
       />
@@ -32,7 +32,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       variant="ghost"
       size="icon"
       className={cn("size-8", className)}
-      aria-label={dark ? "Zapnúť svetlý režim" : "Zapnúť tmavý režim"}
+      aria-label={dark ? "Light mode" : "Dark mode"}
       aria-pressed={dark}
       onClick={() => setTheme(dark ? "light" : "dark")}
     >

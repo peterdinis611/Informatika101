@@ -197,7 +197,7 @@ export const LESSONS_EN: Lesson[] = [
     task: "Save data to RAM and to the disk, then “turn off” the computer and compare what remains.",
     taskHint: "After power-off, RAM disappears; the disk stays.",
     badge: "Memory keeper",
-    accent: "#7C3AED",
+    accent: "#EA580C",
     quiz: [
       {
         id: "q1",
@@ -395,7 +395,7 @@ export const LESSONS_EN: Lesson[] = [
     task: "Set a variable, add a condition and a loop, then run the program.",
     taskHint: "Try: count = 3; if count > 0; repeat 3× “Hello”.",
     badge: "Coder",
-    accent: "#DB2777",
+    accent: "#F97316",
     quiz: [
       {
         id: "q1",
@@ -546,7 +546,7 @@ export const LESSONS_EN: Lesson[] = [
     task: "Run the sort: arrange 5 towers from shortest to tallest.",
     taskHint: "Click “Next step” and watch two neighbors swap.",
     badge: "Code cook",
-    accent: "#DB2777",
+    accent: "#F97316",
     quiz: [
       {
         id: "q1",
@@ -702,7 +702,7 @@ export const LESSONS_EN: Lesson[] = [
     task: "Ask three questions and mark which answer is uncertain (guessing / low confidence).",
     taskHint: "After the third question, pick the correct “uncertain” answer — hint: weather.",
     badge: "AI explorer",
-    accent: "#7C3AED",
+    accent: "#EA580C",
     quiz: [
       {
         id: "q1",

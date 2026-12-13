@@ -108,7 +108,7 @@ export function MemoryScene({
             facts: [
               "Pomalší ako RAM, ale lacnejší na veľké objemy.",
               "Tu je OS, dokumenty, hry.",
-              "Fialová bunka = uložený údaj.",
+              "Oranžová bunka = uložený údaj.",
             ],
             tip: "Vypni PC — SSD bunky ostanú, RAM nie.",
           })
@@ -123,7 +123,7 @@ export function MemoryScene({
           <group key={`d${i}`} position={[-0.85 + i * 0.55, -0.15, 0]}>
             <ToonBox
               args={[0.46, 0.52, 0.32]}
-              color={cell ? "#8b5cf6" : "#cbd5e1"}
+              color={cell ? "#ea580c" : "#cbd5e1"}
               radius={0.05}
               selected={Boolean(cell) || focused?.id === `mem-ssd-${i}`}
               onClick={(e) => {

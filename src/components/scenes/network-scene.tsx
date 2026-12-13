@@ -141,7 +141,7 @@ export function NetworkScene({ sending, progress, onInfo }: NetworkSceneProps) {
       >
         <ToonBox
           args={[1.05, 0.85, 0.45]}
-          color="#7c3aed"
+          color="#ea580c"
           radius={0.06}
           selected={focused?.id === "net-dns"}
         />

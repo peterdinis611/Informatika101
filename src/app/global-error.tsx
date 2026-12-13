@@ -11,7 +11,7 @@ export default function GlobalError({
 }) {
   return (
     <html lang="sk">
-      <body className="min-h-dvh bg-[#f3f6f1] text-[#102033] antialiased">
+      <body className="min-h-dvh bg-[#0a0c0e] text-[#eef3f1] antialiased">
         <ErrorScreen
           code={500}
           title="Kritická chyba"

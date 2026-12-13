@@ -26,7 +26,7 @@ export function FilesScene({
     {
       id: "pics",
       label: "Obrázky",
-      color: "#db2777",
+      color: "#ea580c",
       x: 0,
       summary: "Sem patria fotky a grafika — .png, .jpg, .webp…",
       facts: [
@@ -171,7 +171,7 @@ export function AlgorithmsScene({
             <ToonBox
               args={[0.7, h, 0.7]}
               position={[0, h / 2 - 0.55, 0]}
-              color={active ? "#e23d2a" : "#0ea5e9"}
+              color={active ? "#ff5c45" : "#2dd4bf"}
               selected={Boolean(active)}
               radius={0.06}
             />

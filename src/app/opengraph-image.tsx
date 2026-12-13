@@ -20,8 +20,8 @@ export default function Image() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#1a3d36",
-          color: "#e8f7f3",
+          background: "#0a0c0e",
+          color: "#eef3f1",
           padding: 64,
         }}
       >
@@ -32,7 +32,7 @@ export default function Image() {
             fontWeight: 700,
             letterSpacing: 4,
             textTransform: "uppercase",
-            color: "#2dd4bf",
+            color: "#ffb4a8",
           }}
         >
           {`3D LAB · ${count} · SK / EN / CS`}
@@ -71,7 +71,7 @@ export default function Image() {
               display: "flex",
               marginTop: 28,
               fontSize: 30,
-              color: "#93b4bc",
+              color: "#8a9691",
               maxWidth: 720,
             }}
           >

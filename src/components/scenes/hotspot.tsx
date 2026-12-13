@@ -54,7 +54,7 @@ export function Hotspot({
       const opacity = active ? 0.95 : hovered ? 0.8 : 0.35
       const mat = ring.current.material as MeshBasicMaterial
       mat.opacity = opacity
-      mat.color.set(active ? "#e23d2a" : "#0b8f7c")
+      mat.color.set(active ? "#ff5c45" : "#2dd4bf")
       ring.current.scale.setScalar((showStrong ? pulse : soft * 0.92) * ringScale)
     }
 
@@ -96,31 +96,31 @@ export function Hotspot({
 
       <mesh ref={glow} rotation={[-Math.PI / 2, 0, 0]} position={[0, ringY, 0]} visible={false}>
         <circleGeometry args={[0.78, 32]} />
-        <meshBasicMaterial color="#0b8f7c" transparent opacity={0.15} depthWrite={false} />
+        <meshBasicMaterial color="#2dd4bf" transparent opacity={0.15} depthWrite={false} />
       </mesh>
 
       <mesh ref={ring} rotation={[-Math.PI / 2, 0, 0]} position={[0, ringY, 0]} visible={false}>
         <ringGeometry args={[0.55, 0.72, 32]} />
-        <meshBasicMaterial color="#0b8f7c" transparent opacity={0.35} depthWrite={false} />
+        <meshBasicMaterial color="#2dd4bf" transparent opacity={0.35} depthWrite={false} />
       </mesh>
 
       {/* Floating “i” marker — invites exploration */}
       <group ref={marker} position={[0, tagY + 0.15, 0]} visible={beacon}>
         <mesh>
           <sphereGeometry args={[0.11, 16, 16]} />
-          <meshBasicMaterial color="#102033" />
+          <meshBasicMaterial color="#0f1a16" />
         </mesh>
         <mesh position={[0, 0, 0.02]}>
           <sphereGeometry args={[0.075, 16, 16]} />
-          <meshBasicMaterial color="#f4f7f5" />
+          <meshBasicMaterial color="#eef3f1" />
         </mesh>
         <mesh position={[0, 0.018, 0.04]}>
           <boxGeometry args={[0.028, 0.055, 0.01]} />
-          <meshBasicMaterial color="#102033" />
+          <meshBasicMaterial color="#0f1a16" />
         </mesh>
         <mesh position={[0, -0.032, 0.04]}>
           <boxGeometry args={[0.028, 0.018, 0.01]} />
-          <meshBasicMaterial color="#102033" />
+          <meshBasicMaterial color="#0f1a16" />
         </mesh>
       </group>
 

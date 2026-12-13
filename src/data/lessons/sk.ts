@@ -197,7 +197,7 @@ export const LESSONS_SK: Lesson[] = [
     task: "Ulož údaj do RAM aj na disk, potom „vypni“ počítač a porovnaj, čo zostalo.",
     taskHint: "Po vypnutí RAM zmizne, disk zostane.",
     badge: "Pamätník",
-    accent: "#7C3AED",
+    accent: "#EA580C",
     quiz: [
       {
         id: "q1",
@@ -395,7 +395,7 @@ export const LESSONS_SK: Lesson[] = [
     task: "Nastav premennú, pridaj podmienku a cyklus, potom spusti program.",
     taskHint: "Skús: počet = 3; ak počet > 0; opakuj 3× „Ahoj“.",
     badge: "Kódér",
-    accent: "#DB2777",
+    accent: "#F97316",
     quiz: [
       {
         id: "q1",
@@ -546,7 +546,7 @@ export const LESSONS_SK: Lesson[] = [
     task: "Spusti triedenie: zoradiť 5 veží od najnižšej po najvyššiu.",
     taskHint: "Klikni „Ďalší krok“ a sleduj, ako sa dva susedia vymenia.",
     badge: "Kuchár kódu",
-    accent: "#DB2777",
+    accent: "#F97316",
     quiz: [
       {
         id: "q1",
@@ -702,7 +702,7 @@ export const LESSONS_SK: Lesson[] = [
     task: "Polož tri otázky a označ, ktorá odpoveď je neistá (hápanie / nízka istota).",
     taskHint: "Po tretiej otázke vyber správnu „neistú“ odpoveď — tip: počasie.",
     badge: "Prieskumník AI",
-    accent: "#7C3AED",
+    accent: "#EA580C",
     quiz: [
       {
         id: "q1",

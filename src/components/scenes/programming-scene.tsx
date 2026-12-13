@@ -39,7 +39,7 @@ export function ProgrammingScene({
     {
       id: "prog-if",
       label: conditionOn ? `ak počet > 0` : `ak počet > 0 (vyp)`,
-      color: conditionOn ? "#f472b6" : "#94a3b8",
+      color: conditionOn ? "#ff5c45" : "#94a3b8",
       position: [-1.2, 0.2, 0] as [number, number, number],
       title: "Podmienka (if)",
       summary: "Podmienka rozhodne, či sa ďalšie príkazy vykonajú.",

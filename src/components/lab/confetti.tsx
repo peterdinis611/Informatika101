@@ -13,7 +13,7 @@ type Bit = {
   w: number
 }
 
-const COLORS = ["#e23d2a", "#0b8f7c", "#eab308", "#102033", "#2563eb", "#fff7f5"]
+const COLORS = ["#ff5c45", "#2dd4bf", "#ffb4a8", "#0f1a16", "#0ea5e9", "#fff7f5"]
 const LABELS = ["0", "1", "101", "bit"]
 
 let uid = 0
@@ -25,7 +25,7 @@ function makeBits(count: number): Bit[] {
     delay: Math.random() * 0.35,
     dur: 1.6 + Math.random() * 1.4,
     rot: Math.random() * 720 - 360,
-    color: COLORS[Math.floor(Math.random() * COLORS.length)] ?? "#e23d2a",
+    color: COLORS[Math.floor(Math.random() * COLORS.length)] ?? "#ff5c45",
     label: LABELS[Math.floor(Math.random() * LABELS.length)] ?? "1",
     w: 14 + Math.round(Math.random() * 16),
   }))
@@ -68,7 +68,10 @@ export function ConfettiLayer() {
             width: bit.w,
             height: Math.round(bit.w * 0.7),
             background: bit.color,
-            color: bit.color === "#102033" || bit.color === "#e23d2a" ? "#fff7f5" : "#102033",
+            color:
+              bit.color === "#0f1a16" || bit.color === "#ff5c45" || bit.color === "#0ea5e9"
+                ? "#fff7f5"
+                : "#0f1a16",
             animationDuration: `${bit.dur}s`,
             animationDelay: `${bit.delay}s`,
             ["--spin" as string]: `${bit.rot}deg`,

@@ -64,7 +64,7 @@ export function LessonSchematic({
                 x={Number(x) + 24}
                 y={49}
                 textAnchor="middle"
-                fill="#102033"
+                fill="#0f1a16"
                 fontSize="8"
                 fontWeight="700"
               >
@@ -109,10 +109,10 @@ export function LessonSchematic({
           {state.bits.map((on, i) => (
             <div
               key={i}
-              className="flex h-10 w-7 items-center justify-center rounded-md border border-[#102033] font-mono text-xs font-bold"
+              className="flex h-10 w-7 items-center justify-center rounded-md border border-[#0f1a16] font-mono text-xs font-bold"
               style={{
                 background: on ? "#1f6f5b" : "#fffcf7",
-                color: on ? "#fff" : "#102033",
+                color: on ? "#fff" : "#0f1a16",
               }}
             >
               {on ? 1 : 0}
@@ -201,7 +201,7 @@ export function LessonSchematic({
           {["APLIKÁCIE", "OPERAČNÝ SYSTÉM", "HARDVÉR"].map((l, i) => (
             <div
               key={l}
-              className="rounded-lg border border-[#102033]/40 px-3 py-2 text-center text-[11px] font-bold text-white"
+              className="rounded-lg border border-[#0f1a16]/40 px-3 py-2 text-center text-[11px] font-bold text-white"
               style={{
                 background: ["#2f6fed", "#1f6f5b", "#8a8578"][i],
               }}
@@ -265,7 +265,7 @@ export function LessonSchematic({
           {["PC", "RTR", "DNS", "SRV"].map((n, i) => (
             <g key={n}>
               <rect x={20 + i * 70} y={24} width={44} height={28} rx={5} fill="#fffcf7" stroke="#1c2430" />
-              <text x={42 + i * 70} y={42} textAnchor="middle" fontSize="9" fontWeight="700" fill="#102033">
+              <text x={42 + i * 70} y={42} textAnchor="middle" fontSize="9" fontWeight="700" fill="#0f1a16">
                 {n}
               </text>
               {i < 3 && (
@@ -293,7 +293,7 @@ export function LessonSchematic({
       <SchematicCard title="Blokový program">
         <div className="space-y-1.5 font-mono text-[11px]">
           <div className="rounded-md bg-[#3d8bfd] px-2 py-1.5 text-white">premenná</div>
-          <div className="rounded-md bg-[#db2777] px-2 py-1.5 text-white">podmienka</div>
+          <div className="rounded-md bg-[#ea580c] px-2 py-1.5 text-white">podmienka</div>
           <div className="rounded-md bg-[#1f6f5b] px-2 py-1.5 text-white">cyklus</div>
         </div>
       </SchematicCard>
@@ -307,7 +307,7 @@ export function LessonSchematic({
           <p className="font-mono">
             Heslo: <strong>{state.strength}%</strong>
           </p>
-          <p className="rounded-lg bg-[#102033] px-2 py-1.5 font-mono text-[11px] text-[#f6e27a]">
+          <p className="rounded-lg bg-[#0f1a16] px-2 py-1.5 font-mono text-[11px] text-[#2dd4bf]">
             cipher: {state.encrypted || "…"}
           </p>
         </div>
@@ -349,7 +349,7 @@ export function LessonSchematic({
                   className="w-7 rounded-t-md"
                   style={{
                     height: 12 + v * 14,
-                    background: active ? "#e23d2a" : "#0ea5e9",
+                    background: active ? "#ff5c45" : "#2dd4bf",
                   }}
                 />
                 <span className="font-mono text-[10px] font-bold">{v}</span>

@@ -21,7 +21,7 @@ export const INTRO_LAB_PARTS: LabPartDef[] = [
   {
     id: "ulozenie",
     label: "Pamäť",
-    color: "#7c3aed",
+    color: "#ea580c",
     hint: "RAM / disk — uloženie dát",
   },
   {
@@ -60,7 +60,7 @@ export const HARDWARE_LAB_PARTS: LabPartDef[] = [
   {
     id: "disk",
     label: "SSD",
-    color: "#a855f7",
+    color: "#f59e0b",
     hint: "Trvalé uloženie",
   },
   {

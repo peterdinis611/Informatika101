@@ -12,8 +12,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: t(dict.landing.lead, { count: lessons.length }),
     start_url: `/${defaultLocale}`,
     display: "standalone",
-    background_color: "#f3f6f1",
-    theme_color: "#0b8f7c",
+    background_color: "#0a0c0e",
+    theme_color: "#2dd4bf",
     lang: defaultLocale,
   }
 }

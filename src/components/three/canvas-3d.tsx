@@ -19,8 +19,8 @@ import { useInspect } from "@/components/three/inspect-context"
 import { CameraFocus } from "@/components/three/camera-focus"
 import { DetailPanel } from "@/components/three/detail-panel"
 
-const LIGHT_SCENE_BG = "#eef6f2"
-const DARK_SCENE_BG = "#102033"
+const LIGHT_SCENE_BG = "#f2f5f3"
+const DARK_SCENE_BG = "#0a0c0e"
 
 /** Updates clear color in place — never remount the WebGL canvas. */
 function SceneBackground({ color }: { color: string }) {
@@ -55,6 +55,10 @@ type Canvas3DProps = {
   legend?: React.ReactNode
   banner?: React.ReactNode
   plain?: boolean
+  /** Magenta/teal rim lights for the landing studio hero. */
+  studio?: boolean
+  /** Slow orbit so the hero clearly reads as live WebGL. */
+  autoRotate?: boolean
   background?: string
   onReady?: () => void
 }
@@ -64,12 +68,16 @@ function CanvasChrome({
   cameraPosition,
   background,
   plain,
+  studio,
+  autoRotate,
   onReady,
 }: {
   children: React.ReactNode
   cameraPosition: [number, number, number]
   background: string
   plain: boolean
+  studio: boolean
+  autoRotate: boolean
   onReady?: () => void
 }) {
   const controls = useRef<OrbitControlsImpl>(null)
@@ -91,20 +99,32 @@ function CanvasChrome({
     <div className="absolute inset-0">
       <Canvas
         className="h-full w-full touch-none"
-        camera={{ position: cameraPosition, fov: 36, near: 0.1, far: 80 }}
-        dpr={plain ? [1, 1.25] : [1, 1.75]}
+        camera={{ position: cameraPosition, fov: studio ? 32 : 36, near: 0.1, far: 80 }}
+        dpr={plain ? [1, 1.35] : [1, 1.75]}
         gl={{ antialias: true, preserveDrawingBuffer: true, alpha: false }}
-        shadows={!plain}
+        shadows={!plain || studio}
         onPointerMissed={() => {
           if (focused) clear()
         }}
       >
         <ReadySignal onReady={onReady} />
         <SceneBackground color={background} />
-        <ambientLight intensity={1} />
-        <directionalLight position={[6, 10, 6]} intensity={0.55} />
+        {studio ? (
+          <>
+            <ambientLight intensity={0.55} />
+            <hemisphereLight color="#eef3f1" groundColor="#1a2024" intensity={0.65} />
+            <directionalLight position={[5, 9, 4]} intensity={0.85} color="#fff8f5" />
+            <directionalLight position={[-4, 3, -2]} intensity={0.55} color="#ff5c45" />
+            <pointLight position={[2.4, 1.2, 3.2]} intensity={0.7} color="#2dd4bf" distance={14} />
+          </>
+        ) : (
+          <>
+            <ambientLight intensity={1} />
+            <directionalLight position={[6, 10, 6]} intensity={0.55} />
+          </>
+        )}
         {children}
-        {!plain && (
+        {!plain && !studio && (
           <ContactShadows
             position={[0, -0.78, 0]}
             opacity={0.2}
@@ -113,15 +133,26 @@ function CanvasChrome({
             color="#12263a"
           />
         )}
+        {studio && (
+          <ContactShadows
+            position={[0, -1.35, 0]}
+            opacity={0.45}
+            scale={14}
+            blur={2.4}
+            color="#05040a"
+          />
+        )}
         <OrbitControls
           ref={controls}
           makeDefault
           enablePan={false}
-          enableZoom={!plain}
-          minDistance={focused ? 1.2 : 4}
-          maxDistance={14}
+          enableZoom={!plain || studio}
+          autoRotate={autoRotate && !focused}
+          autoRotateSpeed={0.55}
+          minDistance={focused ? 1.2 : studio ? 3.6 : 4}
+          maxDistance={studio ? 11 : 14}
           maxPolarAngle={Math.PI / 2.15}
-          target={[0, 0.45, 0]}
+          target={studio ? [1.05, 0.35, 0] : [0, 0.45, 0]}
         />
         {!plain && <CameraFocus />}
       </Canvas>
@@ -230,6 +261,8 @@ export function Canvas3D({
   legend,
   banner,
   plain = false,
+  studio = false,
+  autoRotate = false,
   background,
   onReady,
 }: Canvas3DProps) {
@@ -256,7 +289,7 @@ export function Canvas3D({
         "relative flex h-full w-full flex-col overflow-hidden",
         plain ? "min-h-0" : "min-h-[440px]",
         !plain &&
-          "viewport-chrome rounded-[1.75rem] border-[3px] border-border bg-muted dark:bg-[#102033]",
+          "viewport-chrome rounded-[1.75rem] border-[3px] border-border bg-muted dark:bg-[#0a0c0e]",
         className
       )}
     >
@@ -271,6 +304,8 @@ export function Canvas3D({
           cameraPosition={cameraPosition}
           background={sceneBg}
           plain={plain}
+          studio={studio}
+          autoRotate={autoRotate}
           onReady={handleReady}
         >
           {children}

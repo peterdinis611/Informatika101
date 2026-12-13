@@ -30,7 +30,14 @@ function swapLocaleInPath(pathname: string, next: Locale) {
   return `/${next}${pathname === "/" ? "" : pathname}`
 }
 
-export function LanguageSwitcher({ iconOnly = false }: { iconOnly?: boolean }) {
+export function LanguageSwitcher({
+  iconOnly = false,
+  compact = false,
+}: {
+  iconOnly?: boolean
+  /** Pill with locale code — clearer on landing nav */
+  compact?: boolean
+}) {
   const { locale, dict } = useI18n()
   const pathname = usePathname()
   const router = useRouter()
@@ -45,18 +52,35 @@ export function LanguageSwitcher({ iconOnly = false }: { iconOnly?: boolean }) {
     <Dialog>
       <DialogTrigger
         render={
-          <Button
-            variant={iconOnly ? "ghost" : "outline"}
-            size={iconOnly ? "icon" : "sm"}
-            aria-label={dict.nav.language}
-          />
+          compact ? (
+            <button
+              type="button"
+              aria-label={dict.nav.language}
+              className="inline-flex h-8 items-center gap-1.5 rounded-full px-2.5 font-mono text-[11px] font-bold uppercase tracking-wide text-current transition hover:bg-white/10"
+            />
+          ) : (
+            <Button
+              variant={iconOnly ? "ghost" : "outline"}
+              size={iconOnly ? "icon" : "sm"}
+              aria-label={dict.nav.language}
+            />
+          )
         }
       >
-        <Languages className="size-4" />
-        {!iconOnly && (
-          <span className="ml-1.5 font-extrabold uppercase tracking-wide">
+        {compact ? (
+          <>
+            <Languages className="size-3.5 opacity-70" />
             {locale}
-          </span>
+          </>
+        ) : (
+          <>
+            <Languages className="size-4" />
+            {!iconOnly && (
+              <span className="ml-1.5 font-extrabold uppercase tracking-wide">
+                {locale}
+              </span>
+            )}
+          </>
         )}
       </DialogTrigger>
       <DialogContent className="max-w-sm">

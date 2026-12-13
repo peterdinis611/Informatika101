@@ -6,7 +6,7 @@ import { RoundedBox } from "@react-three/drei"
 import type { ThreeEvent } from "@react-three/fiber"
 import * as THREE from "three"
 
-export const INK = "#0b1f3a"
+export const INK = "#0f1a16"
 
 /**
  * Toy-lab block: bright flat color (meshBasic = always readable),
@@ -114,29 +114,29 @@ export function FloatTag({
     const y = (128 - h) / 2
 
     if (tone === "metric") {
-      ctx.fillStyle = "#0b1f3a"
+      ctx.fillStyle = "#0f1a16"
       roundRect(ctx, x, y, w, h, 18)
       ctx.fill()
-      ctx.fillStyle = "#fde68a"
+      ctx.fillStyle = "#2dd4bf"
     } else if (tone === "dark") {
-      ctx.fillStyle = "#0b1f3a"
+      ctx.fillStyle = "#0f1a16"
       roundRect(ctx, x, y, w, h, 18)
       ctx.fill()
-      ctx.fillStyle = "#ffffff"
+      ctx.fillStyle = "#eef3f1"
     } else if (tone === "accent") {
-      ctx.fillStyle = "#ff5a5f"
+      ctx.fillStyle = "#ff5c45"
       roundRect(ctx, x, y, w, h, 18)
       ctx.fill()
-      ctx.fillStyle = "#ffffff"
+      ctx.fillStyle = "#fff7f5"
     } else {
       ctx.fillStyle = "#ffffff"
       roundRect(ctx, x, y, w, h, 18)
       ctx.fill()
-      ctx.strokeStyle = "#0b1f3a"
+      ctx.strokeStyle = "#0f1a16"
       ctx.lineWidth = 6
       roundRect(ctx, x, y, w, h, 18)
       ctx.stroke()
-      ctx.fillStyle = "#0b1f3a"
+      ctx.fillStyle = "#0f1a16"
     }
     ctx.textAlign = "center"
     ctx.textBaseline = "middle"
